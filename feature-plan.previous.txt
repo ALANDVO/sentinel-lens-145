@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "current_feature": "meta_ads_oauth_fix",
+  "features": [
+    {
+      "id": "meta_ads_oauth_fix",
+      "title": "Fix Meta Ads OAuth 'App inactive' error",
+      "status": "done",
+      "acceptance": [
+        "Meta Ads app connection completes successfully without 'Aplicativo inativo' message",
+        "OAuth flow handles Facebook's app inactivation gracefully with actionable error message"
+      ],
+      "implementation": [
+        "backend: create MCP OAuth handler with proper app lifecycle handling (backend/routes/oauth.py)",
+        "frontend: update connection UI to display actionable error messages (frontend/src/components/MetaAdsConnection.tsx)"
+      ],
+      "tests": [
+        "unit test for OAuth error handling (backend/test_oauth.py)"
+      ]
+    }
+  ]
+}
