@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.0.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -23,6 +27,7 @@ Partial code published for continued development. Known issues: STATUS.md.
 - Meta Ads OAuth flow now gracefully handles Facebook's 'Aplicativo inativo' response
 - No more silent failures when Facebook OAuth returns app inactive status
 
+- **Meta Ads OAuth connect flow**: Frontend `connect` function now properly retrieves the OAuth authorization URL and redirects the user's browser to Facebook instead of sending an empty code and failing silently.
 ---
 
 Alan Vo · [X: @alanvoasi](https://x.com/alanvoasi)
