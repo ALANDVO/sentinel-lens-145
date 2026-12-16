@@ -21,27 +21,17 @@ export const MetaAdsConnection: React.FC<MetaAdsConnectionProps> = ({
     setShowAppInactive(false)
 
     try {
-      const response = await axios.post(
-        "/mcp/oauth/meta-ads/callback",
-        { code: "", redirect_uri: window.location.origin + "/callback" }
-      )
+      // Step 1: Get the OAuth authorization URL
+      const response = await axios.get("/mcp/oauth/meta-ads/authorize", {
+        params: { redirect_uri: window.location.origin + "/callback" }
+      })
 
-      if (response.data.status === "success") {
-        setIsConnected(true)
-        if (onConnect) onConnect()
-      } else if (response.data.status === "error") {
-        // Handle app_inactive error specifically
-        if (response.data.type === "app_inactive") {
-          setError(response.data.message)
-          setShowAppInactive(true)
-        } else {
-          setError(response.data.message)
-        }
-      } else {
-        setError("Unexpected response from server")
-      }
+      const authUrl = response.data.authorization_url
+
+      // Step 2: Redirect the user's browser to Facebook to authorize
+      window.location.href = authUrl
     } catch (err: any) {
-      setError(err.response?.data?.message || "Connection failed")
+      setError(err.response?.data?.message || "Failed to start OAuth flow")
     } finally {
       setIsConnecting(false)
     }
