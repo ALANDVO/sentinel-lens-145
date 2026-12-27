@@ -15,6 +15,10 @@ Status: in_progress
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
 
+Implementation: `Meta Ads OAuth flow: added callback code capture from Facebook redirect in MetaAdsConnection.tsx useEffect; connect() now triggers full flow with code exchange; retry clears code from URL; app_inactive banner supported on callback`
+
+Tests: `backend/test_oauth.py continues to pass (3/3)`, `Frontend: manual verification of OAuth flow with code capture`
+
 ---
 
 Alan Vo · [alanvo.net](https://alanvo.net) · [X: @alanvoasi](https://x.com/alanvoasi)
