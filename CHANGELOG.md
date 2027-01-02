@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.2.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -32,6 +36,12 @@ Partial code published for continued development. Known issues: STATUS.md.
 - No more silent failures when Facebook OAuth returns app inactive status
 
 - **Meta Ads OAuth connect flow**: Frontend `connect` function now properly retrieves the OAuth authorization URL and redirects the user's browser to Facebook instead of sending an empty code and failing silently.
+
+## [0.1.1] - 2027-01-02
+
+### Fixed
+- **Meta Ads OAuth code capture**: Fixed `MetaAdsConnection.tsx` useEffect to properly capture the authorization code from Facebook OAuth redirect. Changed the effect dependency from `[isConnecting]` to `[location.search, isConnecting]` and added `useLocation` from `react-router-dom` to detect URL changes when Facebook redirects back with the authorization code. This ensures the code exchange for token occurs after the user completes Facebook OAuth sign-in.
+
 ---
 
 Alan Vo · [X: @alanvoasi](https://x.com/alanvoasi)

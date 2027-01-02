@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import axios from 'axios'
 
 interface MetaAdsConnectionProps {
@@ -15,10 +16,12 @@ export const MetaAdsConnection: React.FC<MetaAdsConnectionProps> = ({
   const [error, setError] = useState<string | null>(null)
   const [showAppInactive, setShowAppInactive] = useState(false)
   const [justAuthorized, setJustAuthorized] = useState(false)
+  const location = useLocation()
 
   // Check if Facebook redirected back with an authorization code
+  // Use useLocation to detect URL changes when Facebook OAuth redirect returns
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
+    const params = new URLSearchParams(location.search)
     const code = params.get('code')
     if (code && !isConnecting) {
       // Exchange code for token via backend callback
@@ -54,7 +57,7 @@ export const MetaAdsConnection: React.FC<MetaAdsConnectionProps> = ({
         }
       })()
     }
-  }, [isConnecting])
+  }, [location.search, isConnecting])
 
   const connect = async () => {
     setIsConnecting(true)
